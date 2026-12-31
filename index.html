@@ -23,6 +23,9 @@
   <script src="./languages.js" defer></script>
   <script src="./progress.js" defer></script><script src="./images.js" defer></script>
   <script src="./motion.js" defer></script><script src="./navigation.js" defer></script><script src="./views.js" defer></script>
+  <script src="./extra-ui.js" defer></script><script src="./reflection.js" defer></script>
+  <script src="./share-card.js" defer></script>
+  <script src="./challenge-archive.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -30,11 +33,7 @@
   <header class="site-header"><div class="header-inner">
     <button id="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-i18n-aria="openMenu"><span aria-hidden="true">☰</span></button>
     <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">♥</span> Daily Kindness</a>
-    <div class="header-controls">
-      <label class="sr-only" for="language">Language</label>
-      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
-      <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
-    </div>
+    <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
   </div></header>
   <div class="app-layout">
   <aside class="site-sidebar">
@@ -47,9 +46,13 @@
       <a href="./about.html" data-i18n="about">About &amp; Privacy</a>
       <a href="./poster.html" data-i18n="navPoster">Poster</a>
     </nav>
+    <div class="sidebar-language"><label for="language" data-i18n="language">Language</label>
+      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+    </div>
   </aside>
-  <main id="main" class="container">
+  <main id="main" class="container home-content">
     <section class="intro">
+      <div class="intro-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
       <p class="eyebrow" data-i18n="welcome">A LITTLE KINDNESS, EVERY DAY</p>
       <h1 data-i18n="title">Today's Kindness</h1>
       <p data-i18n="subtitle">One small action can make a difference.</p>
@@ -80,16 +83,11 @@
           <path d="M6 16l7 7L27 9" pathLength="1"></path>
         </svg>
         <button id="swap-button" type="button" data-i18n="tryAnother">Try another</button>
-        <button id="share-button" type="button" data-i18n="share">Share</button>
-        <a id="whatsapp-share" class="button" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button id="another-button" type="button" hidden>Do another</button>
+        <button id="reflection-button" type="button" hidden>Add reflection</button>
+        <button id="share-button" type="button">Share card</button>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
-      <section id="reflection-section" hidden>
-        <label for="reflection" data-i18n="reflection">Private reflection (optional)</label>
-        <input id="reflection" type="text" maxlength="160" autocomplete="off">
-        <p class="muted" data-i18n="reflectionNote">Saved only on this device and included in backups.</p>
-        <button id="save-reflection" type="button" data-i18n="saveReflection">Save reflection</button>
-      </section>
     </section>
     <section class="card" aria-labelledby="progress-title">
       <h2 id="progress-title" data-i18n="progress">Your progress</h2>
@@ -97,7 +95,7 @@
         <div><svg id="streak-flame" class="streak-flame" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M13 2c1 5-3 6-2 10 2-1 3-3 4-5 4 4 6 7 5 10a8 8 0 0 1-16-1C4 11 8 7 13 2z"></path>
         </svg><strong id="streak">0</strong><span data-i18n="streak">Day streak</span></div>
-        <div><strong id="total">0</strong><span data-i18n="total">Days completed</span></div>
+        <div><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7"></path></svg><strong id="total">0</strong><span data-i18n="acts">Acts</span></div>
       </div>
       <p><span data-i18n="freezeBalance">Streak freezes available</span> · <strong id="freeze-balance">0</strong></p>
       <a href="./calendar.html" data-i18n="navCalendar">Calendar</a>
@@ -105,6 +103,16 @@
     <noscript>Please enable JavaScript to see the daily challenge and save progress.</noscript>
   </main>
   </div>
+  <dialog id="share-card-dialog" class="share-card-dialog" aria-labelledby="share-card-title">
+    <div class="dialog-heading"><h2 id="share-card-title">Share card</h2>
+      <button id="close-share-card" type="button">Close</button></div>
+    <p id="card-status" role="status"></p>
+    <img id="card-preview" alt="" hidden>
+    <div class="sheet-actions">
+      <button id="share-card-file" class="primary" type="button" hidden>Share image</button>
+      <a id="download-card" class="button" download="daily-kindness-card.png" hidden>Download card</a>
+    </div>
+  </dialog>
   <footer class="site-footer"><nav aria-label="Footer">
     <a href="./about.html" data-i18n="about">About &amp; Privacy</a>
     <a href="./poster.html" data-i18n="poster">Print a poster</a>

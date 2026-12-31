@@ -30,7 +30,7 @@
       Number.isFinite(number(d)) && dateAt(number(d)) === d;
   }
   function readRecords(records) {
-    const byDate = new Map();
+    const byId = new Map();
     if (!Array.isArray(records)) return [];
     for (const entry of records) {
       const date = typeof entry === "string" ? entry : entry?.date;
@@ -40,15 +40,21 @@
       const record = {
         date,
         challengeId:Number.isInteger(id) && challenges.some(c => c.id === id) ? id : null,
-        category:categories.includes(cat) ? cat : null
+        category:categories.includes(cat) ? cat : null,
+        contentVersion:entry?.contentVersion === 2 ? 2 : 1,
+        entryId:typeof entry?.entryId === "string" && entry.entryId.length <= 100
+          ? entry.entryId : "daily:" + date,
+        time:typeof entry?.time === "string" && Number.isFinite(Date.parse(entry.time))
+          ? entry.time : null,
+        type:entry?.type === "bonus" ? "bonus" : "daily"
       };
       if (typeof entry?.reflection === "string") {
         const reflection = entry.reflection.replace(/[\r\n]+/g," ").trim().slice(0,160);
         if (reflection) record.reflection = reflection;
       }
-      if (!byDate.has(date)) byDate.set(date,record);
+      if (!byId.has(record.entryId)) byId.set(record.entryId,record);
     }
-    return [...byDate.values()];
+    return [...byId.values()];
   }
   function read() {
     try {
@@ -61,7 +67,10 @@
         completed:readRecords(s.completed),
         reminderTime:/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s.reminderTime) ? s.reminderTime : "09:00",
         swap:validDate(s.swap?.date) && challenges.some(c => c.id === s.swap.challengeId)
-          ? {date:s.swap.date,challengeId:s.swap.challengeId} : null
+          ? {date:s.swap.date,challengeId:s.swap.challengeId} : null,
+        bonus:s.bonus?.date === today() && challenges.some(c => c.id === s.bonus.challengeId)
+          ? {date:s.bonus.date,challengeId:s.bonus.challengeId,
+            entryId:typeof s.bonus.entryId === "string" ? s.bonus.entryId : null} : null
       };
     } catch { return {language:"en",theme:null,category:null,categoryDate:null,completed:[],swap:null,reminderTime:"09:00"}; }
   }
@@ -70,7 +79,8 @@
   await loadLocale("en");
   try { await loadLocale(state.language); }
   catch { state.language = "en"; }
-  const t = k => locales[state.language].ui[k] || locales.en.ui[k] || k;
+  const t = k => locales[state.language].ui[k] || KindnessExtra[state.language]?.[k] ||
+    KindnessExtra.en[k] || locales.en.ui[k] || k;
   function save() {
     try { localStorage.setItem(key,JSON.stringify(state)); return true; }
     catch { return false; }
@@ -90,7 +100,9 @@
       }).format(new Date(d + "T00:00:00Z"));
     } catch { return d; }
   }
-  function selected(d) {
+  function dailySelected(d) {
+    const completed = state.completed.find(r => r.date === d && r.type === "daily");
+    if (completed?.challengeId) return challenges.find(c => c.id === completed.challengeId);
     const daily = challenges[((number(d) % challenges.length) + challenges.length) % challenges.length];
     const swapped = state.swap?.date === d && challenges.find(c => c.id === state.swap.challengeId);
     if (swapped && (!state.category || state.categoryDate !== d || swapped.category === state.category)) return swapped;
@@ -98,7 +110,49 @@
     const pool = challenges.filter(c => c.category === state.category);
     return pool[((number(d) % pool.length) + pool.length) % pool.length];
   }
-  function challengeText(c) { return locales[state.language].challenges[c.id - 1] || c.en; }
+  function selected(d) {
+    if (state.bonus?.date === d) return challenges.find(c => c.id === state.bonus.challengeId);
+    return dailySelected(d);
+  }
+  function activeRecord(d) {
+    if (state.bonus?.date === d) return state.completed.find(r => r.entryId === state.bonus.entryId);
+    return state.completed.find(r => r.date === d && r.type === "daily");
+  }
+  function nextBonus(d) {
+    const cat = state.categoryDate === d && state.category ? state.category : selected(d).category;
+    const pool = challenges.filter(c => c.category === cat);
+    const used = new Set();
+    let last = null;
+    const ordered=[...state.completed].sort((a,b) =>
+      a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || "") ||
+      (a.type === b.type ? 0 : a.type === "daily" ? -1 : 1));
+    for (const r of ordered) {
+      if (!pool.some(c => c.id === r.challengeId)) continue;
+      if (used.size === pool.length) used.clear();
+      used.add(r.challengeId); last = r.challengeId;
+    }
+    if (used.size === pool.length) used.clear();
+    const start = pool.findIndex(c => c.id === last);
+    for (let i=1;i<=pool.length;i++) {
+      const c = pool[(start + i + pool.length) % pool.length];
+      if (!used.has(c.id)) return c;
+    }
+    return pool[0];
+  }
+  function openReflection(record,button) {
+    if (!record) return;
+    KindnessReflection.open(record,button,t,(r,text) => {
+      if (text) r.reflection = text; else delete r.reflection;
+      const ok=save(); render();
+      status(ok ? t(text ? "reflectionSaved" : "reflectionDeleted") : t("storage"));
+    });
+  }
+  function challengeText(c,record) {
+    const original=record?.contentVersion !== 2 && record?.challengeId === c.id
+      ? window.KindnessArchive?.[c.id] : null;
+    if (original) return state.language === "hi" ? original.hi : original.en;
+    return locales[state.language].challenges[c.id - 1] || c.en;
+  }
   function status(msg) { if ($("status")) $("status").textContent = msg; }
   function theme() {
     const mode = state.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -110,13 +164,10 @@
       b.title = b.getAttribute("aria-label");
     }
   }
-  function shareText() {
-    return `${t("intro")}\n${challengeText(selected(today()))}\n${new URL("./",location.href).href}`;
-  }
 
   // A searchable, keyboard-accessible language dialog shared by every page.
   const oldSelect = $("language");
-  let languageButton, dialog, search, list, noResults;
+  let languageButton, dialog, search, list, noResults, languageOpener;
   const englishNames = new Intl.DisplayNames(["en"],{type:"language"});
   const normalize = s => s.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   function fillLanguages() {
@@ -152,7 +203,19 @@
     languageButton.type = "button"; languageButton.id = "language-button";
     languageButton.setAttribute("aria-haspopup","dialog");
     oldSelect.replaceWith(languageButton);
-    document.querySelector('label[for="language"]')?.remove();
+    const label = document.querySelector('label[for="language"]');
+    if (label) { label.removeAttribute("for"); label.id = "sidebar-language-label"; }
+    languageButton.setAttribute("aria-labelledby","sidebar-language-label language-button");
+    const slot = document.querySelector(".drawer-language");
+    let drawerButton;
+    if (slot && label) {
+      slot.append(label.cloneNode(true));
+      slot.firstChild.id = "drawer-language-label";
+      drawerButton = languageButton.cloneNode(true);
+      drawerButton.id = "drawer-language-button";
+      drawerButton.setAttribute("aria-labelledby","drawer-language-label drawer-language-button");
+      slot.append(drawerButton);
+    }
     dialog = document.createElement("dialog");
     dialog.className = "language-dialog";
     dialog.setAttribute("aria-labelledby","language-dialog-title");
@@ -161,10 +224,13 @@
     search = $("language-search"); list = $("language-list"); noResults = $("no-languages");
     $("close-languages").addEventListener("click",() => dialog.close());
     search.addEventListener("input",fillLanguages);
-    languageButton.addEventListener("click",() => {
+    const openLanguages = e => {
+      languageOpener = document.activeElement === document.body ? e.currentTarget : document.activeElement;
       search.value = ""; fillLanguages(); dialog.showModal(); search.focus();
-    });
-    dialog.addEventListener("close",() => languageButton.focus());
+    };
+    languageButton.addEventListener("click",openLanguages);
+    drawerButton?.addEventListener("click",openLanguages);
+    dialog.addEventListener("close",() => languageOpener?.focus());
   }
   function render() {
     document.documentElement.lang = state.language;
@@ -177,6 +243,8 @@
     if (languageButton) {
       languageButton.textContent = KINDNESS_LANGUAGES[state.language].name + " ▾";
       languageButton.setAttribute("aria-label",t("language") + ": " + KINDNESS_LANGUAGES[state.language].name);
+      const drawerButton = $("drawer-language-button");
+      if (drawerButton) drawerButton.textContent = languageButton.textContent;
       $("language-dialog-title").textContent = t("selectLanguage");
       $("close-languages").textContent = t("close");
       $("search-label").textContent = t("search");
@@ -184,14 +252,14 @@
       noResults.textContent = t("noResults");
     }
     theme();
-    const d = today(), c = selected(d), done = state.completed.some(r => r.date === d);
+    const d = today(), c = selected(d), record = activeRecord(d), done = Boolean(record);
     if (state.categoryDate && state.categoryDate !== d) {
       state.category = null; state.categoryDate = null; save();
     }
     if (state.swap && state.swap.date !== d) { state.swap = null; save(); }
     if ($("today-date")) $("today-date").textContent = format(d) + " · " + t("india");
     if ($("challenge-category")) $("challenge-category").textContent = t(c.category);
-    if ($("challenge-text")) $("challenge-text").textContent = challengeText(c);
+    if ($("challenge-text")) $("challenge-text").textContent = challengeText(c,record);
     if ($("done-button")) {
       $("done-button").disabled = done;
       $("done-button").textContent = t(done ? "completed" : "done");
@@ -200,47 +268,48 @@
     document.querySelectorAll("[data-category]").forEach(b => {
       const cat = b.dataset.category;
       b.textContent = t(cat);
-      b.disabled = done;
+      // After the daily act, categories choose the next bonus category.
+      b.disabled = swapping;
       b.setAttribute("aria-pressed",String(cat === "all" ? !state.category : cat === state.category));
     });
-    if ($("whatsapp-share")) $("whatsapp-share").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
-    const days = new Set(state.completed.map(r => r.date));
     const progress = KindnessProgress.summarize(state.completed,d);
+    window.KindnessCard?.update({
+      date:format(d),category:t(c.category),challenge:challengeText(c,record),
+      streak:progress.current.toLocaleString(state.language),streakLabel:t("cardStreak"),
+      site:new URL("./",location.href).href,rtl:document.documentElement.dir === "rtl",
+      language:state.language
+    },t);
     if ($("streak")) $("streak").textContent = progress.current;
     if ($("streak-flame")) $("streak-flame").classList.toggle("active",progress.current > 0);
     if ($("freeze-balance")) $("freeze-balance").textContent = progress.balance;
     if ($("reminder-time")) $("reminder-time").value = state.reminderTime;
-    if ($("swap-button")) $("swap-button").disabled = done || state.swap?.date === d;
-    if ($("reflection-section")) {
-      $("reflection-section").hidden = !done;
-      const input = $("reflection");
-      if (input.dataset.date !== d) {
-        input.value = state.completed.find(r => r.date === d)?.reflection || "";
-        try {
-          const draft = JSON.parse(sessionStorage.getItem("daily-kindness-reflection-draft"));
-          if (draft?.date === d) input.value = draft.text;
-        } catch {}
-        input.dataset.date = d;
-      }
+    const dailyDone = state.completed.some(r => r.date === d && r.type === "daily");
+    if ($("swap-button")) {
+      $("swap-button").hidden = dailyDone;
+      $("swap-button").disabled = dailyDone || state.swap?.date === d;
     }
-    if ($("total")) $("total").textContent = days.size;
-    if ($("history")) {
-      $("history").replaceChildren();
-      [...days].sort().reverse().forEach(date => {
-        const li = document.createElement("li"), time = document.createElement("time");
-        time.dateTime = date; time.textContent = format(date); li.append(time); $("history").append(li);
-      });
+    if ($("another-button")) {
+      $("another-button").hidden = !dailyDone || !done;
+      $("another-button").textContent = t("doAnother");
     }
-    if ($("empty-history")) $("empty-history").hidden = days.size > 0;
-    window.KindnessViews?.render({state,t,today,number,dateAt,format,day,progress,status});
+    if ($("reflection-button")) {
+      $("reflection-button").hidden = !record;
+      $("reflection-button").textContent = t(record?.reflection ? "editReflection" : "addReflection");
+    }
+    if ($("total")) $("total").textContent = state.completed.length;
+    window.KindnessViews?.render({state,t,today,number,dateAt,format,day,progress,status,
+      recordText:r => {
+        const c=challenges.find(c => c.id === r.challengeId);
+        return c ? challengeText(c,r) : t("dailyAct");
+      }, openReflection});
   }
   document.querySelectorAll("[data-category]").forEach(b => b.addEventListener("click",() => {
-    if (swapping || state.completed.some(r => r.date === today())) return;
+    if (swapping) return;
     state.category = b.dataset.category === "all" ? null : b.dataset.category;
     state.categoryDate = state.category ? today() : null;
     const ok = save(); render(); status(ok ? "" : t("storage"));
     const card = document.querySelector(".challenge");
-    if (card) {
+    if (card && !state.completed.some(r => r.date === today() && r.type === "daily")) {
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       card.scrollIntoView({behavior:reduced ? "instant" : "smooth",block:"start"});
       card.focus({preventScroll:true});
@@ -266,11 +335,17 @@
   });
   $("done-button")?.addEventListener("click",() => {
     const d = today();
-    if (!swapping && !state.completed.some(r => r.date === d)) {
+    if (!swapping && !activeRecord(d)) {
       const before = KindnessProgress.summarize(state.completed,d);
       const previousBadges = earnedBadges(d);
       const c = selected(d);
-      state.completed.push({date:d,challengeId:c.id,category:c.category});
+      const isBonus = state.bonus?.date === d;
+      const entryId = isBonus
+        ? "bonus:" + (globalThis.crypto?.randomUUID?.() || Date.now() + ":" + Math.random().toString(36).slice(2))
+        : "daily:" + d;
+      state.completed.push({entryId,date:d,time:new Date().toISOString(),challengeId:c.id,contentVersion:2,
+        category:c.category,type:isBonus ? "bonus" : "daily"});
+      if (isBonus) state.bonus.entryId=entryId;
       const ok = save(); render(); status(t(ok ? "success" : "storage"));
       const after = KindnessProgress.summarize(state.completed,d);
       KindnessMotion.done($("done-button"),$("completion-tick"));
@@ -279,6 +354,15 @@
       if (newBadges.length) KindnessMotion.badge(newBadges[0][1],t("unlocked"));
     }
   });
+  $("another-button")?.addEventListener("click",() => {
+    const d=today();
+    if (swapping || !activeRecord(d) || !state.completed.some(r => r.date === d && r.type === "daily")) return;
+    const c=nextBonus(d);
+    state.bonus={date:d,challengeId:c.id,entryId:null};
+    const ok=save(); render(); status(ok ? "" : t("storage"));
+    $("done-button")?.focus();
+  });
+  $("reflection-button")?.addEventListener("click",e => openReflection(activeRecord(today()),e.currentTarget));
   function earnedBadges(d) {
     const result = new Map();
     const best = KindnessProgress.summarize(state.completed,d).best;
@@ -287,7 +371,8 @@
       if (best >= n) result.set("streak-" + n,t("streak") + " · " + n);
     }
     for (const cat of categories) {
-      if (state.completed.filter(r => r.category === cat).length >= 10) result.set(cat,t(cat) + " · 10");
+      if (new Set(state.completed.filter(r => r.category === cat && r.challengeId !== null)
+        .map(r => r.challengeId)).size >= 10) result.set(cat,t(cat) + " · 10");
     }
     return result;
   }
@@ -305,24 +390,6 @@
         render(); status(ok ? t("swapped") : t("storage"));
       });
     } finally { swapping = false; }
-  });
-  $("save-reflection")?.addEventListener("click",() => {
-    const record = state.completed.find(r => r.date === today());
-    if (!record) return;
-    const text = $("reflection").value.replace(/[\r\n]+/g," ").trim().slice(0,160);
-    if (text) record.reflection = text;
-    else delete record.reflection;
-    const ok = save(); status(ok ? t("reflectionSaved") : t("storage"));
-    if (ok) {
-      try { sessionStorage.removeItem("daily-kindness-reflection-draft"); } catch {}
-    }
-  });
-  $("reflection")?.addEventListener("input",e => {
-    // Keep an unsaved draft through an automatic app update in this tab.
-    try {
-      sessionStorage.setItem("daily-kindness-reflection-draft",
-        JSON.stringify({date:today(),text:e.target.value.slice(0,160)}));
-    } catch {}
   });
   function download(blob,filename) {
     const url = URL.createObjectURL(blob), a = document.createElement("a");
@@ -364,10 +431,10 @@
       const language = codes.includes(backup.data.language) ? backup.data.language : state.language;
       if (!confirm(t("importConfirm"))) return;
       try { await loadLocale(language); state.language = language; cacheLanguage(language); } catch {}
-      const merged = new Map(state.completed.map(r => [r.date,r]));
+      const merged = new Map(state.completed.map(r => [r.entryId,r]));
       for (const record of incoming) {
-        const existing = merged.get(record.date);
-        if (!existing) merged.set(record.date,record);
+        const existing = merged.get(record.entryId);
+        if (!existing) merged.set(record.entryId,record);
         else {
           if (existing.challengeId === null) existing.challengeId = record.challengeId;
           if (existing.category === null) existing.category = record.category;
@@ -381,15 +448,6 @@
       const ok = save(); render(); status(ok ? t("imported") : t("storage"));
     } catch { status(t("invalidBackup")); }
     finally { e.target.value = ""; }
-  });
-  $("share-button")?.addEventListener("click",async () => {
-    const text = shareText();
-    if (navigator.share) {
-      try { await navigator.share({title:"Daily Kindness",text}); return; }
-      catch (e) { if (e.name === "AbortError") return; }
-    }
-    try { await navigator.clipboard.writeText(text); status(t("copied")); }
-    catch { status(t("failed")); }
   });
   let displayed = today();
   function checkDate() {

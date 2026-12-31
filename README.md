@@ -6,7 +6,7 @@ One small act of kindness every day.
 
 ## Features
 
-- 366 free or inexpensive challenges across five categories.
+- 500 free or inexpensive challenges across five categories.
 - 132 languages with a searchable language picker. Translations are machine
   generated and may need review by native speakers. Hindi has been rewritten
   in everyday language. New challenges are available in English and Hindi;
@@ -17,7 +17,7 @@ One small act of kindness every day.
 - Choose a category with the expandable picker. A completed day counts once.
 - Category selections expire at midnight in India. Choose All categories to
   return to the daily rotation.
-- Completions save the date, challenge ID and category. Older date-only
+- Completions save the India date, timestamp, challenge ID, category and act type. Older date-only
   entries retain their dates with unknown IDs and categories.
 - Family, friends, community, environment and self categories.
 - Local streaks and completion history.
@@ -34,7 +34,8 @@ One small act of kindness every day.
 - Share weekly reports and unlocked badges as PNG images. Supported devices
   open the share menu, and other browsers download the image.
 - Light and dark themes.
-- WhatsApp and native sharing where supported.
+- Preview and share a 1080 × 1350 PNG kindness card using the phone's file share
+  menu. Download the PNG when file sharing is unavailable.
 - Installable, offline-capable web app.
 - Printable QR poster and a privacy page.
 - No accounts, ads or analytics.
@@ -111,8 +112,9 @@ updates on opening, when returning online and periodically while open.
 Older versions may require closing and reopening the app once.
 Keep the localStorage key `daily-kindness-v1` unchanged to preserve progress.
 
-Keep challenge order stable when adding challenges. Expanding the library to
-366 changes the daily rotation on update. Saved completions retain their IDs.
+Keep challenge IDs and order stable when editing challenges. The 500-item
+library has 100 challenges per category. Adding challenges changes the daily
+rotation on update. Saved completions retain their IDs.
 
 Language files live in `locales/`. The language names and reading directions
 are listed in `languages.js`. Keep the `daily-kindness-v1` storage key and
@@ -121,6 +123,39 @@ the completion record format when making future updates.
 Navigation is shared by `navigation.js`. Calendar, weekly and badge page views
 are in `views.js`. The Settings page controls the same language and theme
 preferences as the header.
+
+## Challenge library
+
+The library contains 500 challenges, with 100 in each category. New entries
+are available in English and Hindi. Other languages use English when a
+challenge translation is unavailable. The duplicate review refined some
+overlapping prompts while keeping their IDs. Earlier completions retain
+the original wording through challenge-archive.js.
+
+## Sharing a kindness card
+
+Tap Share card to preview the current challenge, date, category, streak and
+site link. The PNG is prepared in advance. Share image opens the device share
+menu when file sharing is supported. Otherwise, use Download card. Private
+reflections are never included. Weekly and badge images remain available.
+
+## Bonus acts and history
+
+After the daily challenge, choose Do another for a bonus act. Choose a
+category to change the next bonus category. Challenges in a category are
+cycled before repeating. The streak counts each date once, while the weekly
+report and calendar count all acts. Category badges count distinct IDs.
+
+Use Add reflection or Edit reflection to open the private bottom sheet.
+Save, cancel or delete a reflection. Calendar history can be searched by
+date, challenge or reflection. Select a calendar date to filter its acts.
+
+## Mobile layout
+
+The header keeps the menu, centred brand and theme toggle on one row on
+phones. Language selection lives in the sidebar and mobile menu. The home
+page uses compact spacing, equal progress boxes and a short entrance animation.
+Reduced-motion settings disable the entrance and floating hearts.
 
 ## Motion and accessibility
 

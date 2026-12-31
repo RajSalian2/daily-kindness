@@ -1,9 +1,9 @@
 "use strict";
 const PREFIX = "daily-kindness:" + self.registration.scope + ":";
-const CACHE = PREFIX + "v7";
+const CACHE = PREFIX + "v11";
 const files = ["./","./index.html","./calendar.html","./weekly.html","./badges.html","./settings.html",
   "./about.html","./poster.html","./styles.css","./motion.js","./navigation.js","./views.js","./progress.js","./images.js",
-  "./app.js","./challenges.js","./languages.js","./locales/en.js","./print.js","./manifest.webmanifest","./assets/icon-192.png",
+  "./share-card.js","./extra-ui.js","./reflection.js","./app.js","./challenges.js","./challenge-archive.js","./languages.js","./locales/en.js","./print.js","./manifest.webmanifest","./assets/icon-192.png",
   "./assets/icon-512.png","./assets/social-preview.png","./assets/site-qr.svg"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {

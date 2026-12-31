@@ -10,6 +10,8 @@
   <script src="./challenges.js" defer></script><script src="./languages.js" defer></script>
   <script src="./progress.js" defer></script><script src="./images.js" defer></script>
   <script src="./motion.js" defer></script><script src="./navigation.js" defer></script><script src="./views.js" defer></script>
+  <script src="./extra-ui.js" defer></script><script src="./reflection.js" defer></script>
+  <script src="./challenge-archive.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -17,11 +19,7 @@
   <header class="site-header"><div class="header-inner">
     <button id="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-i18n-aria="openMenu"><span aria-hidden="true">☰</span></button>
     <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">♥</span> Daily Kindness</a>
-    <div class="header-controls">
-      <label class="sr-only" for="language">Language</label>
-      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
-      <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
-    </div>
+    <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
   </div></header>
   <div class="app-layout">
   <aside class="site-sidebar">
@@ -34,6 +32,9 @@
       <a href="./about.html" data-i18n="about">About &amp; Privacy</a>
       <a href="./poster.html" data-i18n="navPoster">Poster</a>
     </nav>
+    <div class="sidebar-language"><label for="language" data-i18n="language">Language</label>
+      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+    </div>
   </aside>
   <main id="main" class="container">
     <h1 data-i18n="navWeekly">Weekly Report</h1>
@@ -43,7 +44,7 @@
         <h2 id="week-range" aria-live="polite"></h2>
         <button id="next-week" type="button" data-i18n="next">Next</button>
       </div>
-      <p><strong id="week-total">0</strong> <span data-i18n="daysThisWeek">days completed this week</span></p>
+      <p><strong id="week-total">0</strong> <span data-i18n="actsThisWeek">acts this week</span></p>
       <div id="weekly-chart" class="weekly-chart" aria-label="Weekly completion chart"></div>
       <button id="share-week" type="button" data-i18n="shareImage">Share image</button>
       <p id="status" role="status"></p>

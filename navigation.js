@@ -13,6 +13,9 @@
   const nav = sidebarNav.cloneNode(true);
   nav.querySelectorAll("a").forEach((link,i) => link.style.setProperty("--order",i));
   drawer.append(nav);
+  const languageSlot = document.createElement("div");
+  languageSlot.className = "sidebar-language drawer-language";
+  drawer.append(languageSlot);
   document.body.append(drawer);
   toggle.setAttribute("aria-controls",drawer.id);
   toggle.addEventListener("click",() => {
