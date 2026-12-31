@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Stage 5 keeps the existing seven public page URLs. -->
   <url><loc>https://rajsalian2.github.io/daily-kindness/</loc></url>
+  <url><loc>https://rajsalian2.github.io/daily-kindness/calendar.html</loc></url>
+  <url><loc>https://rajsalian2.github.io/daily-kindness/weekly.html</loc></url>
+  <url><loc>https://rajsalian2.github.io/daily-kindness/badges.html</loc></url>
+  <url><loc>https://rajsalian2.github.io/daily-kindness/settings.html</loc></url>
   <url><loc>https://rajsalian2.github.io/daily-kindness/about.html</loc></url>
   <url><loc>https://rajsalian2.github.io/daily-kindness/poster.html</loc></url>
 </urlset>

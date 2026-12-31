@@ -6,13 +6,33 @@ One small act of kindness every day.
 
 ## Features
 
-- 105 free or inexpensive challenges across five categories.
+- 366 free or inexpensive challenges across five categories.
 - 132 languages with a searchable language picker. Translations are machine
-  generated and may need review by native speakers.
+  generated and may need review by native speakers. Hindi has been rewritten
+  in everyday language. New challenges are available in English and Hindi;
+  other languages display new challenges in English.
+- Languages load on demand. English and languages already used are cached
+  for offline access after the service worker finishes installing.
 - One shared challenge per category and calendar day in India Standard Time.
 - Choose a category with the expandable picker. A completed day counts once.
+- Category selections expire at midnight in India. Choose All categories to
+  return to the daily rotation.
+- Completions save the date, challenge ID and category. Older date-only
+  entries retain their dates with unknown IDs and categories.
 - Family, friends, community, environment and self categories.
 - Local streaks and completion history.
+- Separate Today, Calendar, Weekly Report, Badges, Settings, About and Poster
+  pages. A desktop sidebar becomes a keyboard-accessible mobile drawer.
+- Calendar navigation, a Monday-to-Sunday weekly chart and milestone progress
+  use the same local completion records.
+- Swap a challenge once per India day before marking it done. Add or clear an
+  optional private one-line reflection after completion.
+- A streak freeze is earned every 7 completed days in a streak, up to 2 saved
+  freezes. A freeze automatically covers a missed day while the streak is
+  active. The calendar shows used freezes. Freeze history is calculated from
+  the saved completion dates.
+- Share weekly reports and unlocked badges as PNG images. Supported devices
+  open the share menu, and other browsers download the image.
 - Light and dark themes.
 - WhatsApp and native sharing where supported.
 - Installable, offline-capable web app.
@@ -91,7 +111,34 @@ updates on opening, when returning online and periodically while open.
 Older versions may require closing and reopening the app once.
 Keep the localStorage key `daily-kindness-v1` unchanged to preserve progress.
 
-Keep challenge order stable to preserve the daily schedule.
+Keep challenge order stable when adding challenges. Expanding the library to
+366 changes the daily rotation on update. Saved completions retain their IDs.
+
+Language files live in `locales/`. The language names and reading directions
+are listed in `languages.js`. Keep the `daily-kindness-v1` storage key and
+the completion record format when making future updates.
+
+Navigation is shared by `navigation.js`. Calendar, weekly and badge page views
+are in `views.js`. The Settings page controls the same language and theme
+preferences as the header.
+
+## Motion and accessibility
+
+Pages use progressive View Transitions where supported. The drawer, challenge
+swap, completion, badges, calendar, charts and theme switch have optional
+animations. Reduced-motion preferences are respected and actions still work
+without animation support. Shared effects live in motion.js and styles.css.
+
+## Reminders and backups
+
+In Settings, choose an India-time reminder and download the `.ics` file.
+Import the file into your calendar to enable the daily event and its alert.
+Calendar apps may ask you to allow notifications.
+
+Export a JSON backup from Settings to keep your progress. It includes any
+private reflections, so store it safely. Import merges dates with existing
+history, keeps existing details when they conflict, and restores the backup's
+language and theme when available. Import never sends the file to a server.
 
 ## Privacy and safety
 
@@ -107,6 +154,19 @@ ask permission before using another person's time or belongings.
 - [ ] Mark as done updates the streak and history.
 - [ ] Progress survives a refresh.
 - [ ] English and Hindi switch correctly.
+- [ ] Arabic or Hebrew mirrors the layout and reads right to left.
+- [ ] An old date-only history keeps its streak after migration.
+- [ ] Category choices reset on the next India date.
+- [ ] A previously used language works offline after an update.
+- [ ] Sidebar links open the correct pages on a desktop.
+- [ ] On mobile, open the menu, navigate with Tab and close it with Escape.
+- [ ] Move between calendar months and report weeks.
+- [ ] Change the theme in Settings and check that it persists.
+- [ ] Swap once, complete the challenge and save or clear a reflection.
+- [ ] Export a backup, import it and check that dates are not duplicated.
+- [ ] Download and import the daily calendar reminder.
+- [ ] Share a weekly image and an unlocked badge.
+- [ ] Check freeze markers and balance using a test history.
 - [ ] Light and dark modes work.
 - [ ] WhatsApp and native sharing work where supported.
 - [ ] About and privacy page opens.

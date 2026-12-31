@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Badges | Daily Kindness</title>
+  <meta name="description" content="Badges in Daily Kindness.">
+  <meta name="theme-color" content="#176b50">
+  <link rel="icon" href="./assets/icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./challenges.js" defer></script><script src="./languages.js" defer></script>
+  <script src="./progress.js" defer></script><script src="./images.js" defer></script>
+  <script src="./motion.js" defer></script><script src="./navigation.js" defer></script><script src="./views.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <button id="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-i18n-aria="openMenu"><span aria-hidden="true">☰</span></button>
+    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">♥</span> Daily Kindness</a>
+    <div class="header-controls">
+      <label class="sr-only" for="language">Language</label>
+      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+      <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
+    </div>
+  </div></header>
+  <div class="app-layout">
+  <aside class="site-sidebar">
+    <nav class="site-navigation" aria-label="Main navigation">
+      <a href="./index.html" data-i18n="navToday">Today</a>
+      <a href="./calendar.html" data-i18n="navCalendar">Calendar</a>
+      <a href="./weekly.html" data-i18n="navWeekly">Weekly Report</a>
+      <a href="./badges.html" data-i18n="navBadges" aria-current="page">Badges</a>
+      <a href="./settings.html" data-i18n="navSettings">Settings</a>
+      <a href="./about.html" data-i18n="about">About &amp; Privacy</a>
+      <a href="./poster.html" data-i18n="navPoster">Poster</a>
+    </nav>
+  </aside>
+  <main id="main" class="container">
+    <h1 data-i18n="navBadges">Badges</h1>
+    <p class="muted" data-i18n="badgeIntro">See your progress toward kindness milestones.</p>
+    <section id="badge-list" class="badge-list" aria-label="Badge progress"></section>
+    <p id="status" role="status"></p>
+  </main>
+  </div>
+  <footer class="site-footer"><nav aria-label="Footer">
+    <a href="./about.html" data-i18n="about">About &amp; Privacy</a>
+    <a href="./poster.html" data-i18n="poster">Print a poster</a>
+  </nav><p data-i18n="footer">Made for everyday kindness.</p></footer>
+</body>
+</html>

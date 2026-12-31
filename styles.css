@@ -22,7 +22,7 @@ button,select,.button { font:inherit; min-height:44px; border:1px solid var(--bo
 button:hover,.button:hover { background:var(--soft) }
 :focus-visible { outline:3px solid var(--focus); outline-offset:3px }
 .sr-only,.skip-link:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-.skip-link:focus { position:fixed; top:.5rem; left:.5rem; z-index:10; background:var(--surface); padding:.5rem }
+.skip-link:focus { position:fixed; top:.5rem; inset-inline-start:.5rem; z-index:10; background:var(--surface); padding:.5rem }
 .site-header { background:var(--surface); border-bottom:1px solid var(--border) }
 .header-inner { max-width:1060px; margin:auto; padding:.85rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem }
 .brand { display:inline-flex; align-items:center; gap:.55rem; color:var(--text); font-size:1.2rem; font-weight:750; text-decoration:none }
@@ -46,7 +46,7 @@ button:disabled { cursor:default; opacity:.75 }
 .stats>div { display:flex; flex-direction:column; padding:1rem; border-radius:14px; background:var(--soft) }
 .stats strong { color:var(--primary); font-size:clamp(1.8rem,6vw,2.5rem); line-height:1.2 }
 .stats span { color:var(--muted); font-size:.9rem }
-#history { padding-left:1.35rem; margin:0 }
+#history { padding-inline-start:1.35rem; margin:0 }
 #status:empty { display:none }
 #status { margin: .75rem 0 0; color:var(--muted) }
 [hidden],html[lang="en"] .lang-hi,html[lang="hi"] .lang-en { display:none!important }
@@ -94,7 +94,161 @@ button:disabled { cursor:default; opacity:.75 }
 }
 .language-list { display:grid; gap:.4rem; margin-top:.8rem; max-height:45vh; overflow:auto }
 .language-option { text-align:start; overflow-wrap:anywhere }
+[dir="rtl"] .eyebrow { letter-spacing:normal }
+[dir="rtl"] .language-option { text-align:start }
 #language-button { max-width:55vw; overflow-wrap:anywhere }
 @media (prefers-reduced-motion:reduce) {
   .category-picker[open] .category-content { animation:none }
+}
+
+/* Shared navigation and page layout */
+.header-inner { max-width:1240px }
+.app-layout { max-width:1240px; margin-inline:auto }
+.site-sidebar { display:none }
+#menu-toggle { min-width:44px; padding:.4rem; font-size:1.25rem }
+.site-navigation { display:flex; flex-direction:column; gap:.35rem }
+.site-navigation a {
+  display:block; padding:.65rem .85rem; border-radius:10px;
+  color:var(--text); text-decoration:none; font-weight:600; overflow-wrap:anywhere
+}
+.site-navigation a:hover,.site-navigation a[aria-current="page"] { background:var(--soft) }
+.site-navigation a[aria-current="page"] { color:var(--primary); border-inline-start:4px solid var(--primary) }
+@media(min-width:900px) {
+  .app-layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:1rem }
+  .site-sidebar { display:block; padding:2rem 0 2rem 1rem }
+  [dir="rtl"] .site-sidebar { padding:2rem 1rem 2rem 0 }
+  .site-sidebar .site-navigation { position:sticky; top:1rem }
+  #menu-toggle { display:none }
+}
+.nav-drawer {
+  position:fixed; inset-block:0; inset-inline-start:0; inset-inline-end:auto;
+  margin:0; width:min(86vw,320px); height:100vh; height:100dvh; max-height:100dvh;
+  max-width:none; border:0; border-inline-end:1px solid var(--border);
+  padding:1.25rem; color:var(--text); background:var(--surface); overflow:auto
+}
+.nav-drawer[open] { animation:drawer-open .2s ease-out }
+[dir="rtl"] .nav-drawer[open] { animation-name:drawer-open-rtl }
+.nav-drawer::backdrop { background:#10251a99 }
+@keyframes drawer-open { from { transform:translateX(-100%) } to { transform:translateX(0) } }
+@keyframes drawer-open-rtl { from { transform:translateX(100%) } to { transform:translateX(0) } }
+.drawer-header,.view-controls { display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap }
+.drawer-header { margin-bottom:1rem }
+.drawer-header h2,.view-controls h2 { margin:0 }
+.view-controls { margin-bottom:1rem }
+.settings-heading { margin-top:1.5rem }
+
+/* Calendar, weekly report and badges */
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.3rem; margin-bottom:1rem }
+.calendar-heading { font-size:.75rem; color:var(--muted); text-align:center; overflow-wrap:anywhere }
+.calendar-day { display:grid; place-items:center; min-height:42px; border:1px solid var(--border); border-radius:8px; font-size:.9rem }
+.calendar-day[aria-current="date"] { outline:2px solid var(--primary); outline-offset:-3px }
+.calendar-day.done,.legend.done { background:var(--primary); color:var(--on) }
+.calendar-day.missed,.legend.missed { background:var(--soft); color:var(--muted); border:1px dashed var(--muted) }
+.legend { display:inline-block; padding:.2rem .6rem; border-radius:6px; margin-inline-end:.5rem }
+.chart-row { display:grid; grid-template-columns:minmax(3rem,auto) 1fr; align-items:center; gap:.75rem; margin:.55rem 0 }
+.chart-track { height:20px; background:var(--soft); border-radius:8px; overflow:hidden }
+.chart-bar { height:100%; width:0; background:var(--primary); border-radius:8px }
+.chart-bar.filled { width:100% }
+.badge-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:1rem }
+.badge-item { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1rem }
+.badge-item progress { width:100%; accent-color:var(--primary) }
+@media (prefers-reduced-motion:reduce) {
+  .nav-drawer[open],[dir="rtl"] .nav-drawer[open] { animation:none }
+}
+@media print {
+  .site-sidebar,.nav-drawer,#menu-toggle { display:none!important }
+  .app-layout { display:block }
+}
+
+#reflection-section { margin-top:1.25rem; border-top:1px solid var(--border); padding-top:1rem }
+#reflection-section label,#reminder-form label,.card label[for="import-backup"] { display:block; font-weight:600; margin:.75rem 0 .35rem }
+input[type="text"],input[type="time"],input[type="file"] {
+  max-width:100%; min-height:44px; font:inherit; color:var(--text);
+  background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:.5rem .75rem
+}
+#reflection { width:100% }
+#reminder-form button,#share-week { margin-top:.75rem }
+.calendar-day.frozen,.legend.frozen { background:var(--soft); color:var(--primary); border:2px dotted var(--primary) }
+.badge-item button { margin-top:.4rem }
+
+/* Cross-page transitions are progressive enhancement for same-origin links. */
+@view-transition { navigation:auto }
+@keyframes page-out {
+  from { opacity:1; transform:translateY(0) }
+  to { opacity:0; transform:translateY(-8px) }
+}
+@keyframes page-in {
+  from { opacity:0; transform:translateY(16px) }
+  to { opacity:1; transform:translateY(0) }
+}
+::view-transition-old(root) { animation:page-out 180ms ease-in both; mix-blend-mode:normal }
+::view-transition-new(root) { animation:page-in 280ms ease-out both; mix-blend-mode:normal }
+
+.theme-transition::view-transition-old(root) { animation:none; mix-blend-mode:normal }
+.theme-transition::view-transition-new(root) {
+  animation:theme-reveal 450ms ease-out both; mix-blend-mode:normal
+}
+@keyframes theme-reveal {
+  from { clip-path:circle(0 at var(--reveal-x) var(--reveal-y)) }
+  to { clip-path:circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y)) }
+}
+
+.nav-drawer[open],[dir="rtl"] .nav-drawer[open] {
+  animation-duration:300ms; animation-timing-function:cubic-bezier(.22,1,.36,1)
+}
+.nav-drawer[open] .site-navigation a {
+  animation:link-in 230ms ease-out both; animation-delay:calc(var(--order,0) * 40ms)
+}
+@keyframes link-in {
+  from { opacity:0; transform:translateY(8px) }
+  to { opacity:1; transform:translateY(0) }
+}
+.nav-drawer[open].is-closing { animation:drawer-close 300ms cubic-bezier(.22,1,.36,1) both }
+[dir="rtl"] .nav-drawer[open].is-closing { animation-name:drawer-close-rtl }
+.nav-drawer.is-closing .site-navigation a { animation:none }
+@keyframes drawer-close { to { transform:translateX(-100%) } }
+@keyframes drawer-close-rtl { to { transform:translateX(100%) } }
+
+#done-button { transition:transform 100ms ease-out }
+#done-button:active { transform:scale(.95) }
+.completion-tick { width:30px; height:30px; fill:none; stroke:var(--primary); stroke-width:3; stroke-linecap:round; stroke-linejoin:round }
+.completion-tick path { stroke-dasharray:1; stroke-dashoffset:0 }
+.completion-tick.tick-playing path { animation:draw-tick 400ms ease-out both }
+@keyframes draw-tick { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+.confetti-layer { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:20 }
+.confetti-layer i { position:absolute; width:9px; height:13px; border-radius:2px }
+.streak-flame { width:24px; height:24px; fill:#e99a27; transform-origin:50% 90% }
+.streak-flame.active { animation:flame-flicker 1.5s ease-in-out infinite }
+@keyframes flame-flicker {
+  0%,100% { transform:rotate(-3deg) scale(1); opacity:1 }
+  50% { transform:rotate(3deg) scale(1.06); opacity:.85 }
+}
+.is-flipping { pointer-events:none; backface-visibility:hidden }
+.badge-toast {
+  position:fixed; inset-block-end:1rem; inset-inline-end:1rem; z-index:21;
+  display:flex; flex-direction:column; gap:.2rem; max-width:min(90vw,320px);
+  background:var(--primary); color:var(--on); border-radius:16px; padding:1rem 1.3rem;
+  overflow:hidden; pointer-events:none; transform-origin:center;
+  animation:badge-arrive 700ms ease-out both
+}
+.badge-toast::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,#ffffff55 50%,transparent 75%);
+  animation:badge-shine 800ms 500ms ease-out both
+}
+@keyframes badge-arrive {
+  0% { opacity:0; transform:perspective(600px) rotateY(180deg) scale(.6) }
+  70% { opacity:1; transform:perspective(600px) rotateY(0) scale(1.1) }
+  100% { opacity:1; transform:perspective(600px) rotateY(0) scale(1) }
+}
+@keyframes badge-shine {
+  from { transform:translateX(-110%) }
+  to { transform:translateX(110%) }
+}
+.chart-bar { transform-origin:left center }
+[dir="rtl"] .chart-bar { transform-origin:right center }
+@media (prefers-reduced-motion:reduce) {
+  @view-transition { navigation:none }
+  *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important }
+  .confetti-layer { display:none }
 }
