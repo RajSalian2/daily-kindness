@@ -7,47 +7,26 @@
   <meta name="theme-color" content="#176b50">
   <link rel="icon" href="./assets/icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
-  <script src="./challenges.js" defer></script><script src="./app.js" defer></script>
+  <script src="./challenges.js" defer></script><script src="./locales.js" defer></script><script src="./app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">♥</span> Daily Kindness</a>
-    <div class="header-controls">
-      <label class="sr-only" for="language">Language</label>
-      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
-      <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
-    </div>
+    <div class="header-controls"><label class="sr-only" for="language">Language</label>
+      <select id="language"><option value="en">English</option></select>
+      <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button></div>
   </div></header>
   <main id="main" class="container"><article class="card">
-    <div class="lang-en" lang="en">
-      <p class="eyebrow">DAILY KINDNESS</p><h1>About &amp; Privacy</h1>
-      <h2>Our purpose</h2>
-      <p>Daily Kindness offers one small, free or inexpensive act of kindness each day. Challenges cover family, friends, community, environment and self.</p>
-      <h2>How it works</h2>
-      <p>Everyone gets the same challenge on the same date in India Standard Time. Choose a language, try the challenge and mark it as done.</p>
-      <h2>Take care</h2>
-      <p>Choose activities that feel safe and comfortable. You can skip any challenge. Ask permission before using someone else's belongings or time.</p>
-      <h2>Privacy note</h2>
-      <p>Completed dates, language and theme are stored in your browser's localStorage. There is no account. The app does not send your progress to a server and includes no ads or analytics.</p>
-      <p>The hosting provider may receive ordinary connection information. If you share through another app, its privacy policy applies. Clearing site data can remove your progress.</p>
-      <a class="primary link button" href="./index.html">Back to today's kindness</a>
-    </div>
-    <div class="lang-hi" lang="hi">
-      <p class="eyebrow">DAILY KINDNESS</p><h1>परिचय और गोपनीयता</h1>
-      <h2>हमारा उद्देश्य</h2>
-      <p>Daily Kindness हर दिन दयालुता का एक छोटा, मुफ्त या कम खर्च वाला काम सुझाता है। श्रेणियाँ परिवार, दोस्त, समुदाय, पर्यावरण और स्वयं हैं।</p>
-      <h2>यह कैसे काम करता है</h2>
-      <p>भारतीय मानक समय के अनुसार एक ही तारीख पर सभी को एक जैसी चुनौती मिलती है। भाषा चुनें, चुनौती आजमाएँ और पूरी होने पर चिह्नित करें।</p>
-      <h2>अपना ध्यान रखें</h2>
-      <p>सुरक्षित और सहज गतिविधियाँ चुनें। आप कोई भी चुनौती छोड़ सकते हैं। किसी के सामान या समय का उपयोग करने से पहले अनुमति लें।</p>
-      <h2>गोपनीयता</h2>
-      <p>पूरी की गई तारीखें, भाषा और थीम ब्राउज़र के localStorage में रहती हैं। खाता जरूरी नहीं है। ऐप आपकी प्रगति सर्वर पर नहीं भेजता और इसमें विज्ञापन या एनालिटिक्स नहीं हैं।</p>
-      <p>होस्ट को सामान्य कनेक्शन जानकारी मिल सकती है। दूसरे ऐप से साझा करने पर उसकी गोपनीयता नीति लागू होती है। साइट डेटा मिटाने से प्रगति हट सकती है।</p>
-      <a class="primary link button" href="./index.html">मुख्य पेज पर वापस जाएँ</a>
-    </div>
+    <p class="eyebrow">DAILY KINDNESS</p><h1 data-i18n="about">About &amp; Privacy</h1>
+    <h2 data-i18n="purpose">Our purpose</h2><p data-i18n="aboutText"></p>
+    <h2 data-i18n="how">How it works</h2><p data-i18n="howText"></p>
+    <h2 data-i18n="care">Take care</h2><p data-i18n="careText"></p>
+    <h2 data-i18n="privacy">Privacy note</h2><p data-i18n="privacyText"></p>
+    <p data-i18n="privacyMore"></p>
+    <a class="primary link button" href="./index.html" data-i18n="back">Back to today's kindness</a>
   </article></main>
-  <footer class="site-footer"><nav><a href="./index.html"><span class="lang-en">Home</span><span class="lang-hi">मुख्य पेज</span></a>
+  <footer class="site-footer"><nav><a href="./index.html" data-i18n="home">Home</a>
     <a href="./poster.html" data-i18n="poster">Print a poster</a></nav><p data-i18n="footer">Made for everyday kindness.</p></footer>
 </body>
 </html>

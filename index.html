@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Daily Kindness | One Small Act Every Day</title>
-  <meta name="description" content="Try a free, simple kindness challenge every day. Available in English and Hindi, with offline access and private progress tracking.">
+  <meta name="description" content="Try a free, simple kindness challenge every day. Choose a language and category, with offline access and private progress tracking.">
   <meta name="theme-color" content="#176b50">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Daily Kindness | One Small Act Every Day">
@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./challenges.js" defer></script>
+  <script src="./locales.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -39,7 +40,20 @@
       <p data-i18n="subtitle">One small action can make a difference.</p>
       <p id="today-date" class="date"></p>
     </section>
-    <section class="card challenge" aria-labelledby="challenge-title">
+    <details class="card category-picker">
+      <summary data-i18n="choose">Choose a category</summary>
+      <div class="category-content">
+        <p class="muted" data-i18n="categoryHint">Choose one category for today's challenge.</p>
+        <div class="category-options" role="group" aria-label="Categories">
+          <button type="button" data-category="family">Family</button>
+          <button type="button" data-category="friends">Friends</button>
+          <button type="button" data-category="community">Community</button>
+          <button type="button" data-category="environment">Environment</button>
+          <button type="button" data-category="self">Self</button>
+        </div>
+      </div>
+    </details>
+    <section class="card challenge" tabindex="-1" aria-labelledby="challenge-title">
       <span id="challenge-category" class="category"></span>
       <h2 id="challenge-title" data-i18n="challenge">Your daily challenge</h2>
       <p id="challenge-text" class="challenge-text"></p>

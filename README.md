@@ -6,8 +6,11 @@ One small act of kindness every day.
 
 ## Features
 
-- 105 free or inexpensive challenges in English and Hindi.
-- One shared challenge per calendar day in India Standard Time.
+- 105 free or inexpensive challenges across five categories.
+- 132 languages with a searchable language picker. Translations are machine
+  generated and may need review by native speakers.
+- One shared challenge per category and calendar day in India Standard Time.
+- Choose a category with the expandable picker. A completed day counts once.
 - Family, friends, community, environment and self categories.
 - Local streaks and completion history.
 - Light and dark themes.
@@ -82,8 +85,11 @@ preview and this README if you change the domain. Test the new address first.
 ## Updating
 
 Edit the files and commit the changes. Increase the cache version in sw.js
-when changing app files. Close existing app tabs and reopen the site after
-deployment so the updated service worker can activate.
+when changing app files. The service worker downloads the new files and
+activates the update automatically when online. The updated app checks for
+updates on opening, when returning online and periodically while open.
+Older versions may require closing and reopening the app once.
+Keep the localStorage key `daily-kindness-v1` unchanged to preserve progress.
 
 Keep challenge order stable to preserve the daily schedule.
 

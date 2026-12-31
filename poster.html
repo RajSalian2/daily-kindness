@@ -7,32 +7,27 @@
   <meta name="theme-color" content="#176b50">
   <link rel="icon" href="./assets/icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
-  <script src="./challenges.js" defer></script><script src="./app.js" defer></script>
-  <script src="./print.js" defer></script>
+  <script src="./challenges.js" defer></script><script src="./locales.js" defer></script>
+  <script src="./app.js" defer></script><script src="./print.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">♥</span> Daily Kindness</a>
     <div class="header-controls"><label class="sr-only" for="language">Language</label>
-      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+      <select id="language"><option value="en">English</option></select>
       <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button></div>
   </div></header>
-  <main id="main" class="container">
-    <article class="card poster">
-      <p class="eyebrow" aria-hidden="true">♥</p><h1>Daily Kindness</h1>
-      <div class="lang-en" lang="en"><p>One small act of kindness every day.</p>
-        <p>A free daily challenge in English and Hindi. Everyone is welcome.</p></div>
-      <div class="lang-hi" lang="hi"><p>हर दिन दयालुता का एक छोटा काम।</p>
-        <p>अंग्रेज़ी और हिन्दी में मुफ्त दैनिक चुनौती। सभी का स्वागत है।</p></div>
-      <img src="./assets/site-qr.svg" alt="QR code for Daily Kindness" width="280" height="280">
-      <h2><span class="lang-en">Scan to get started</span><span class="lang-hi">शुरू करने के लिए स्कैन करें</span></h2>
-      <p class="poster-url"><a href="https://rajsalian2.github.io/daily-kindness/">https://rajsalian2.github.io/daily-kindness/</a></p>
-    </article>
-    <div class="poster-controls no-print">
-      <button id="print-button" class="primary" type="button"><span class="lang-en">Print poster</span><span class="lang-hi">पोस्टर प्रिंट करें</span></button>
-      <p><a href="./index.html"><span class="lang-en">Back to home</span><span class="lang-hi">मुख्य पेज पर वापस जाएँ</span></a></p>
-    </div>
+  <main id="main" class="container"><article class="card poster">
+    <p class="eyebrow" aria-hidden="true">♥</p><h1>Daily Kindness</h1>
+    <p data-i18n="posterText">One small act of kindness every day.</p>
+    <p data-i18n="posterMore">A free daily challenge. Everyone is welcome.</p>
+    <img src="./assets/site-qr.svg" alt="QR code for Daily Kindness" width="280" height="280">
+    <h2 data-i18n="scan">Scan to get started</h2>
+    <p class="poster-url"><a href="https://rajsalian2.github.io/daily-kindness/">https://rajsalian2.github.io/daily-kindness/</a></p>
+  </article>
+    <div class="poster-controls no-print"><button id="print-button" class="primary" type="button" data-i18n="print">Print poster</button>
+      <p><a href="./index.html" data-i18n="home">Home</a></p></div>
   </main>
   <footer class="site-footer"><nav><a href="./about.html" data-i18n="about">About &amp; Privacy</a></nav>
     <p data-i18n="footer">Made for everyday kindness.</p></footer>
