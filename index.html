@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Kindness | One Small Act Every Day</title>
+  <meta name="description" content="Try a free, simple kindness challenge every day. Available in English and Hindi, with offline access and private progress tracking.">
+  <meta name="theme-color" content="#176b50">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daily Kindness | One Small Act Every Day">
+  <meta property="og:description" content="Try one small, free act of kindness every day.">
+  <meta property="og:url" content="https://rajsalian2.github.io/daily-kindness/">
+  <meta property="og:image" content="https://rajsalian2.github.io/daily-kindness/assets/social-preview.png">
+  <meta property="og:image:alt" content="Daily Kindness — One Small Act Every Day">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rajsalian2.github.io/daily-kindness/assets/social-preview.png">
+  <link rel="canonical" href="https://rajsalian2.github.io/daily-kindness/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./challenges.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">♥</span> Daily Kindness</a>
+    <div class="header-controls">
+      <label class="sr-only" for="language">Language</label>
+      <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+      <button id="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
+    </div>
+  </div></header>
+  <main id="main" class="container">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="welcome">A LITTLE KINDNESS, EVERY DAY</p>
+      <h1 data-i18n="title">Today's Kindness</h1>
+      <p data-i18n="subtitle">One small action can make a difference.</p>
+      <p id="today-date" class="date"></p>
+    </section>
+    <section class="card challenge" aria-labelledby="challenge-title">
+      <span id="challenge-category" class="category"></span>
+      <h2 id="challenge-title" data-i18n="challenge">Your daily challenge</h2>
+      <p id="challenge-text" class="challenge-text"></p>
+      <p class="muted" data-i18n="time">Under 15 minutes</p>
+      <div class="actions">
+        <button id="done-button" class="primary" type="button" data-i18n="done">Mark as done</button>
+        <button id="share-button" type="button" data-i18n="share">Share</button>
+        <a id="whatsapp-share" class="button" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="progress-title">
+      <h2 id="progress-title" data-i18n="progress">Your progress</h2>
+      <div class="stats">
+        <div><strong id="streak">0</strong><span data-i18n="streak">Day streak</span></div>
+        <div><strong id="total">0</strong><span data-i18n="total">Days completed</span></div>
+      </div>
+      <h3 data-i18n="history">Completed days</h3>
+      <ul id="history"></ul>
+      <p id="empty-history" class="muted" data-i18n="empty">Your completed days will appear here.</p>
+    </section>
+    <noscript>Please enable JavaScript to see the daily challenge and save progress.</noscript>
+  </main>
+  <footer class="site-footer"><nav aria-label="Footer">
+    <a href="./about.html" data-i18n="about">About &amp; Privacy</a>
+    <a href="./poster.html" data-i18n="poster">Print a poster</a>
+  </nav><p data-i18n="footer">Made for everyday kindness.</p></footer>
+</body>
+</html>

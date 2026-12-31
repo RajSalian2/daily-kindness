@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rajsalian2.github.io/daily-kindness/sitemap.xml
